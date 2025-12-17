@@ -1,0 +1,236 @@
+/* ===================================
+   Styles Principaux - PokéCatch
+   =================================== */
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--pokecatch-color-bg);
+    color: var(--pokecatch-color-text);
+    min-height: 100vh;
+    transition: background-color var(--pokecatch-transition-normal);
+}
+
+/* Header */
+.header {
+    background-color: var(--pokecatch-color-primary);
+    color: white;
+    padding: var(--pokecatch-spacing-md) var(--pokecatch-spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px var(--pokecatch-color-shadow);
+    position: sticky;
+    top: 0;
+    z-index: var(--pokecatch-z-header);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--pokecatch-spacing-sm);
+    align-items: center;
+}
+
+/* Boutons Icônes */
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: var(--pokecatch-radius-full);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: all var(--pokecatch-transition-fast);
+    position: relative;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: var(--pokecatch-color-warning);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: var(--pokecatch-radius-full);
+    min-width: 1.25rem;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--pokecatch-spacing-xl) var(--pokecatch-spacing-md);
+}
+
+/* Boutons */
+.btn {
+    padding: var(--pokecatch-spacing-md) var(--pokecatch-spacing-lg);
+    border: none;
+    border-radius: var(--pokecatch-radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--pokecatch-transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pokecatch-spacing-sm);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--pokecatch-color-shadow);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background-color: var(--pokecatch-color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--pokecatch-color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--pokecatch-color-text-secondary);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--pokecatch-color-danger);
+    color: white;
+}
+
+.btn-link {
+    background: none;
+    color: var(--pokecatch-color-secondary);
+    padding: var(--pokecatch-spacing-sm);
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Stats Card */
+.stats-card {
+    background-color: var(--pokecatch-color-surface);
+    padding: var(--pokecatch-spacing-lg);
+    border-radius: var(--pokecatch-radius-lg);
+    box-shadow: 0 2px 8px var(--pokecatch-color-shadow);
+    margin-top: var(--pokecatch-spacing-xl);
+    text-align: center;
+}
+
+.stats-card h3 {
+    margin-bottom: var(--pokecatch-spacing-sm);
+    color: var(--pokecatch-color-text);
+}
+
+.stats-card p {
+    color: var(--pokecatch-color-text-secondary);
+    margin-bottom: var(--pokecatch-spacing-md);
+}
+
+/* Utilitaires */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Messages */
+.catch-message {
+    margin-top: var(--pokecatch-spacing-md);
+    padding: var(--pokecatch-spacing-md);
+    border-radius: var(--pokecatch-radius-md);
+    font-weight: 600;
+    text-align: center;
+    animation: slideIn var(--pokecatch-transition-normal);
+}
+
+.catch-message.success {
+    background-color: rgba(102, 187, 106, 0.2);
+    color: var(--pokecatch-color-success);
+    border: 2px solid var(--pokecatch-color-success);
+}
+
+.catch-message.error {
+    background-color: rgba(239, 83, 80, 0.2);
+    color: var(--pokecatch-color-danger);
+    border: 2px solid var(--pokecatch-color-danger);
+}
+
+.catch-message.info {
+    background-color: rgba(66, 165, 245, 0.2);
+    color: var(--pokecatch-color-secondary);
+    border: 2px solid var(--pokecatch-color-secondary);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .logo {
+        font-size: 1.25rem;
+    }
+    
+    .container {
+        padding: var(--pokecatch-spacing-lg) var(--pokecatch-spacing-sm);
+    }
+    
+    .btn {
+        padding: var(--pokecatch-spacing-sm) var(--pokecatch-spacing-md);
+        font-size: 0.875rem;
+    }
+}

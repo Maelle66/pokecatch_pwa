@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EF5350">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <title>PokéCatch - Attrapez-les tous !</title>
+    
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/card.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="logo">PokéCatch</h1>
+        <div class="header-actions">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button id="team-btn" class="icon-btn" aria-label="Voir mon équipe">
+                <span>👥</span>
+                <span id="team-count" class="badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Carte Pokémon -->
+        <div class="pokemon-card" id="pokemon-card">
+            <div class="card-header">
+                <h2 id="pokemon-name" class="pokemon-name">???</h2>
+                <span id="pokemon-id" class="pokemon-id">#000</span>
+            </div>
+            
+            <div class="card-image-container">
+                <img id="pokemon-image" 
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23f0f0f0' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23999' font-size='20'%3E%3F%3F%3F%3C/text%3E%3C/svg%3E"
+                     alt="Pokémon"
+                     class="pokemon-image">
+                <div id="shiny-indicator" class="shiny-indicator hidden">✨ SHINY</div>
+            </div>
+            
+            <div class="card-types" id="pokemon-types">
+                <!-- Types dynamiques -->
+            </div>
+            
+            <div class="card-actions">
+                <button id="catch-btn" class="btn btn-primary">
+                    🎯 Lancer Pokéball
+                    <span id="attempts-left" class="attempts">(3/3)</span>
+                </button>
+                <button id="flee-btn" class="btn btn-secondary">
+                    💨 Fuir
+                </button>
+            </div>
+            
+            <div id="catch-message" class="catch-message hidden"></div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats-card">
+            <h3>Statistiques</h3>
+            <p id="stats-text">0 capturés sur 0 rencontres</p>
+            <button id="pokedex-btn" class="btn btn-link">📖 Voir le Pokédex</button>
+        </div>
+    </main>
+
+    <!-- Modale Équipe (max 6) -->
+    <div id="team-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Mon Équipe (6 max)</h2>
+                <button class="modal-close" id="close-team-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="team-list" class="team-grid">
+                    <!-- Pokémon capturés -->
+                </div>
+                <p class="team-hint">Supprimez un Pokémon pour en capturer de nouveaux</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Pokédex -->
+    <div id="pokedex-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pokédex</h2>
+                <button class="modal-close" id="close-pokedex-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="pokedex-list" class="pokedex-grid">
+                    <!-- Historique de tous les Pokémon rencontrés -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Confirmation Suppression -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Libérer ce Pokémon ?</h2>
+                <button class="modal-close" id="close-delete-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-message">Êtes-vous sûr de vouloir libérer ce Pokémon ?</p>
+                <div class="modal-actions">
+                    <button id="confirm-delete" class="btn btn-danger">Libérer</button>
+                    <button id="cancel-delete" class="btn btn-secondary">Annuler</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation Capture -->
+    <div id="capture-animation" class="capture-animation hidden">
+        <div class="pokeball-animation"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

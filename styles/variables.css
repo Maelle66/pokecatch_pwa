@@ -1,0 +1,95 @@
+/* ===================================
+   Variables CSS PokéCatch
+   Préfixe: pokecatch-color-*
+   =================================== */
+
+:root {
+    /* === Couleurs des Types Pokémon === */
+    --pokecatch-color-normal: #A8A878;
+    --pokecatch-color-fire: #F08030;
+    --pokecatch-color-water: #6890F0;
+    --pokecatch-color-electric: #F8D030;
+    --pokecatch-color-grass: #78C850;
+    --pokecatch-color-ice: #98D8D8;
+    --pokecatch-color-fighting: #C03028;
+    --pokecatch-color-poison: #A040A0;
+    --pokecatch-color-ground: #E0C068;
+    --pokecatch-color-flying: #A890F0;
+    --pokecatch-color-psychic: #F85888;
+    --pokecatch-color-bug: #A8B820;
+    --pokecatch-color-rock: #B8A038;
+    --pokecatch-color-ghost: #705898;
+    --pokecatch-color-dragon: #7038F8;
+    --pokecatch-color-dark: #705848;
+    --pokecatch-color-steel: #B8B8D0;
+    --pokecatch-color-fairy: #EE99AC;
+
+    /* === Couleurs Principales === */
+    --pokecatch-color-primary: #EF5350;
+    --pokecatch-color-primary-dark: #C62828;
+    --pokecatch-color-secondary: #42A5F5;
+    --pokecatch-color-success: #66BB6A;
+    --pokecatch-color-warning: #FFA726;
+    --pokecatch-color-danger: #EF5350;
+    
+    /* === Couleurs Thème Clair === */
+    --pokecatch-color-bg: #F5F5F5;
+    --pokecatch-color-surface: #FFFFFF;
+    --pokecatch-color-text: #212121;
+    --pokecatch-color-text-secondary: #757575;
+    --pokecatch-color-border: #E0E0E0;
+    --pokecatch-color-shadow: rgba(0, 0, 0, 0.1);
+    
+    /* === Espacements === */
+    --pokecatch-spacing-xs: 0.25rem;
+    --pokecatch-spacing-sm: 0.5rem;
+    --pokecatch-spacing-md: 1rem;
+    --pokecatch-spacing-lg: 1.5rem;
+    --pokecatch-spacing-xl: 2rem;
+    
+    /* === Border Radius === */
+    --pokecatch-radius-sm: 0.375rem;
+    --pokecatch-radius-md: 0.75rem;
+    --pokecatch-radius-lg: 1rem;
+    --pokecatch-radius-full: 9999px;
+    
+    /* === Transitions === */
+    --pokecatch-transition-fast: 150ms ease;
+    --pokecatch-transition-normal: 300ms ease;
+    --pokecatch-transition-slow: 500ms ease;
+    
+    /* === Z-Index === */
+    --pokecatch-z-header: 100;
+    --pokecatch-z-modal: 1000;
+    --pokecatch-z-animation: 2000;
+}
+
+/* === Mode Sombre === */
+[data-theme="dark"] {
+    --pokecatch-color-bg: #121212;
+    --pokecatch-color-surface: #1E1E1E;
+    --pokecatch-color-text: #E0E0E0;
+    --pokecatch-color-text-secondary: #A0A0A0;
+    --pokecatch-color-border: #333333;
+    --pokecatch-color-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* === Classes utilitaires pour les types === */
+.type-normal { background-color: var(--pokecatch-color-normal); }
+.type-fire { background-color: var(--pokecatch-color-fire); }
+.type-water { background-color: var(--pokecatch-color-water); }
+.type-electric { background-color: var(--pokecatch-color-electric); }
+.type-grass { background-color: var(--pokecatch-color-grass); }
+.type-ice { background-color: var(--pokecatch-color-ice); }
+.type-fighting { background-color: var(--pokecatch-color-fighting); }
+.type-poison { background-color: var(--pokecatch-color-poison); }
+.type-ground { background-color: var(--pokecatch-color-ground); }
+.type-flying { background-color: var(--pokecatch-color-flying); }
+.type-psychic { background-color: var(--pokecatch-color-psychic); }
+.type-bug { background-color: var(--pokecatch-color-bug); }
+.type-rock { background-color: var(--pokecatch-color-rock); }
+.type-ghost { background-color: var(--pokecatch-color-ghost); }
+.type-dragon { background-color: var(--pokecatch-color-dragon); }
+.type-dark { background-color: var(--pokecatch-color-dark); }
+.type-steel { background-color: var(--pokecatch-color-steel); }
+.type-fairy { background-color: var(--pokecatch-color-fairy); }

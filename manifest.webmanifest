@@ -1,0 +1,63 @@
+{
+  "name": "PokéCatch - Simulateur de Capture Pokémon",
+  "short_name": "PokéCatch",
+  "description": "Attrapez-les tous ! Simulateur de capture Pokémon Gen 1 avec système de Shiny (1/512). PWA installable et jouable hors ligne.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#EF5350",
+  "background_color": "#F5F5F5",
+  "categories": ["games", "entertainment"],
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mon Équipe",
+      "short_name": "Équipe",
+      "description": "Voir mon équipe de Pokémon",
+      "url": "/?view=team",
+      "icons": [
+        {
+          "src": "icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Pokédex",
+      "short_name": "Pokédex",
+      "description": "Consulter mon Pokédex",
+      "url": "/?view=pokedex",
+      "icons": [
+        {
+          "src": "icons/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}
